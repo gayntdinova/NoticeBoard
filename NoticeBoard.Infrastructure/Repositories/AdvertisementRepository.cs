@@ -32,7 +32,7 @@ public class AdvertisementRepository(NoticeBoardDbContext dbContext) : IAdvertis
         {
             await using var transaction = await dbContext.Database.BeginTransactionAsync(IsolationLevel.Serializable);
 
-            var totalCount = await query.LongCountAsync();
+            var totalCount = await query.SumAsync(advertisement => 1L);
             var items = await query
                 .OrderByDescending(advertisement => advertisement.CreatedAt)
                 .ThenByDescending(advertisement => advertisement.Id)

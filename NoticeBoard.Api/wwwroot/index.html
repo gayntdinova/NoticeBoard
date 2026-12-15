@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193f38">
+  <meta name="description" content="NoticeBoard — доска объявлений: находите нужное, делитесь вещами и предлагайте услуги без регистрации.">
+  <title>NoticeBoard — доска объявлений</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="icon-electronics" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 20h20M9 16v4m6-4v4"/></symbol>
+    <symbol id="icon-clothing" viewBox="0 0 24 24"><path d="m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4c0 4-8 4-8 0Z"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 9v12h14V9M9 21v-8h6v8"/></symbol>
+    <symbol id="icon-transport" viewBox="0 0 24 24"><path d="m5 7 2-4h10l2 4 2 3v8H3v-8Zm-2 4h18M6 18v3m12-3v3M6 14h2m8 0h2"/></symbol>
+    <symbol id="icon-services" viewBox="0 0 24 24"><path d="m14 4 6 6M3 21l8-8M14 4l3-1 4 4-1 3-7 7-6-6Z"/><path d="m6 14 4 4"/></symbol>
+    <symbol id="icon-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><path d="m12 12 9 9m-4-4 3-3m-6 0 3-3"/></symbol>
+    <symbol id="icon-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l5-1L21 7l-4-4L5 15Z"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+  </svg>
+
+  <header class="site-header shell">
+    <a class="brand" href="./" aria-label="NoticeBoard — главная"><span class="brand-symbol" aria-hidden="true">N</span>NoticeBoard</a>
+    <nav aria-label="Основная навигация">
+      <button class="nav-link" id="help-button" type="button">Как это работает</button>
+    </nav>
+    <button class="button button-dark" id="create-button" type="button"><svg><use href="#icon-plus"/></svg><span>Подать объявление</span></button>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span>Место для хороших находок</p>
+        <h1 id="hero-title">Нужное найдётся.<br><em>Лишнее пригодится.</em></h1>
+        <p class="hero-description">Вещи, услуги и новые возможности.<br>Размещайте объявления и связывайтесь напрямую.</p>
+        <div class="hero-notes"><span>Без регистрации</span><span>Без посредников</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-ticket ticket-back"><span>НОВАЯ ЖИЗНЬ</span><span class="ticket-asterisk">✳</span><span>для ваших вещей</span></div>
+        <div class="art-ticket ticket-front"><span class="ticket-caption">ИЩИТЕ. НАХОДИТЕ. ДЕЛИТЕСЬ.</span><svg><use href="#icon-arrow"/></svg><span class="ticket-title">В хорошие<br>руки.</span><span class="ticket-bottom">ДОСКА ОБЪЯВЛЕНИЙ <span>↗</span></span></div>
+        <span class="art-label">У каждой вещи есть продолжение</span>
+      </div>
+    </section>
+
+    <section class="board" id="listings" aria-labelledby="listings-title">
+      <form class="search-panel" id="filters">
+        <label class="search-field"><svg><use href="#icon-search"/></svg><span class="sr-only">Поиск объявлений</span><input id="search" name="search" type="search" placeholder="Что вы ищете?" maxlength="120" autocomplete="off"></label>
+        <div class="price-fields"><label><span class="sr-only">Минимальная цена</span><input name="minPrice" id="min-price" type="number" min="0" step="any" placeholder="Цена от"><span>₽</span></label><span class="price-separator">—</span><label><span class="sr-only">Максимальная цена</span><input name="maxPrice" id="max-price" type="number" min="0" step="any" placeholder="до"><span>₽</span></label></div>
+        <button class="button button-dark search-button" type="submit">Найти<svg><use href="#icon-arrow"/></svg></button>
+      </form>
+      <p class="field-error" id="filter-error" role="alert" hidden></p>
+      <div class="categories" id="categories" role="group" aria-label="Категории"></div>
+
+      <div class="results-heading"><div><h2 id="listings-title">Свежие объявления <span id="result-count"></span></h2></div><div class="results-actions"><button class="text-button" id="reset-filters" type="button" hidden>Сбросить фильтры</button><button class="text-button refresh-button" id="refresh-button" type="button">Обновить <span aria-hidden="true">↻</span></button></div></div>
+      <div id="list-status" class="list-status" role="status" aria-live="polite"></div>
+      <div class="cards" id="cards" aria-busy="true"></div>
+      <div class="empty-state" id="empty-state" hidden><span class="empty-symbol" aria-hidden="true">✳</span><h3 id="empty-title"></h3><p id="empty-description"></p><button class="button button-dark" id="empty-action" type="button"></button></div>
+      <nav class="pagination" id="pagination" aria-label="Страницы объявлений" hidden><button class="button button-outline" id="previous-page" type="button">← Назад</button><span id="page-label" aria-live="polite"></span><button class="button button-outline" id="next-page" type="button">Далее →</button></nav>
+    </section>
+
+    <section class="invite"><div><p class="eyebrow">ПУСТЬ ХОРОШЕЕ НЕ ПРОПАДАЕТ</p><h2>Для кого-то это —<br><em>именно то, что нужно.</em></h2><p>Разместите объявление. Это займёт пару минут.</p></div><button class="button button-outline" id="invite-button" type="button">Подать объявление<svg><use href="#icon-arrow"/></svg></button></section>
+  </main>
+
+  <footer class="site-footer shell"><div class="technical-info"><span>Фронтенд <b id="frontend-version"></b></span><span>Бэкенд <b id="backend-version">—</b></span><span class="replica-info">Реплика <b id="replica-id">—</b></span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="editor-dialog" class="dialog editor-dialog" aria-labelledby="editor-heading">
+    <div class="dialog-header"><div><p class="eyebrow">NoticeBoard</p><h2 id="editor-heading">Новое объявление</h2></div><button class="icon-button" type="button" data-close aria-label="Закрыть"><svg><use href="#icon-close"/></svg></button></div>
+    <form id="editor-form" class="editor-form">
+      <label>Заголовок<input name="title" maxlength="120" required placeholder="Например, велосипед для летних прогулок"></label>
+      <label>Описание<textarea name="description" maxlength="4000" rows="4" required placeholder="Расскажите о состоянии, особенностях и условиях"></textarea></label>
+      <div class="form-row"><label>Цена, ₽<input name="price" type="number" min="0" step="any" required placeholder="0 — бесплатно"></label><label>Категория<select name="category" id="editor-category" required></select></label></div>
+      <div class="form-row"><label>Ваше имя<input name="authorName" maxlength="100" required autocomplete="name" placeholder="Как к вам обращаться"></label><label>Контакты<input name="contactInfo" maxlength="300" required placeholder="Телефон, почта или Telegram"></label></div>
+      <p class="form-hint">Имя и контакты будут видны всем посетителям.</p>
+      <label id="editor-key-field" hidden>Ключ редактирования<input name="editKey" type="password" maxlength="64" autocomplete="off" spellcheck="false" placeholder="Ключ, полученный при публикации"></label>
+      <p class="field-error" id="editor-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button button-outline" type="button" data-close>Отмена</button><button class="button button-dark" id="editor-submit" type="submit">Опубликовать<svg><use href="#icon-arrow"/></svg></button></div>
+    </form>
+  </dialog>
+
+  <dialog id="details-dialog" class="dialog details-dialog" aria-labelledby="details-title">
+    <div class="dialog-header">
+      <span class="details-category-badge" id="details-category-badge" hidden><svg aria-hidden="true"><use id="details-category-icon" href="#icon-grid"/></svg><span id="details-category"></span></span>
+      <div class="details-toolbar">
+        <details class="actions-dropdown" id="details-actions" hidden>
+          <summary class="icon-button" aria-label="Действия с объявлением" title="Действия с объявлением"><svg aria-hidden="true"><use href="#icon-more"/></svg></summary>
+          <div class="actions-popover" role="group" aria-label="Управление объявлением">
+            <button id="details-edit" type="button"><svg aria-hidden="true"><use href="#icon-edit"/></svg>Редактировать</button>
+            <button class="danger-text" id="details-delete" type="button"><svg aria-hidden="true"><use href="#icon-trash"/></svg>Удалить</button>
+            <p>Понадобится ключ автора.</p>
+          </div>
+        </details>
+        <button class="icon-button" type="button" data-close aria-label="Закрыть"><svg><use href="#icon-close"/></svg></button>
+      </div>
+    </div>
+    <div id="details-loading" class="dialog-loading" role="status">Открываем объявление…</div>
+    <p class="field-error" id="details-error" role="alert" hidden></p>
+    <div id="details-content" hidden>
+      <section class="details-main"><h2 id="details-title"></h2><p class="details-price" id="details-price"></p><p class="details-description" id="details-description"></p></section>
+      <section class="contact-box" aria-labelledby="details-contact-title"><h3 id="details-contact-title">Связаться с автором</h3><strong id="details-author"></strong><p id="details-contact"></p></section>
+      <p class="details-date" id="details-date"></p>
+    </div>
+  </dialog>
+
+  <dialog id="success-dialog" class="dialog small-dialog" aria-labelledby="success-title">
+    <div class="dialog-header"><span class="success-symbol" aria-hidden="true">✓</span><button class="icon-button" type="button" data-close aria-label="Закрыть"><svg><use href="#icon-close"/></svg></button></div>
+    <h2 id="success-title">Объявление на доске!</h2><p>Сохраните ключ: он понадобится для изменения и удаления объявления.</p><label class="key-label">Ваш секретный ключ<textarea id="created-key" rows="2" readonly spellcheck="false"></textarea></label><p class="form-hint" id="key-storage-note"></p><div class="dialog-actions"><button class="button button-outline" id="copy-key" type="button">Скопировать ключ</button><button class="button button-dark" type="button" data-close>Готово</button></div>
+  </dialog>
+
+  <dialog id="delete-dialog" class="dialog small-dialog" aria-labelledby="delete-title">
+    <div class="dialog-header"><h2 id="delete-title">Удалить объявление?</h2><button class="icon-button" type="button" data-close aria-label="Закрыть"><svg><use href="#icon-close"/></svg></button></div><p id="delete-description"></p><form id="delete-form"><label>Ключ редактирования<input name="editKey" type="password" maxlength="64" required autocomplete="off" spellcheck="false"></label><p class="field-error" id="delete-error" role="alert" hidden></p><div class="dialog-actions"><button class="button button-outline" type="button" data-close>Отмена</button><button class="button button-danger" id="delete-submit" type="submit">Удалить</button></div></form>
+  </dialog>
+
+  <dialog id="help-dialog" class="dialog small-dialog" aria-labelledby="help-title">
+    <div class="dialog-header"><h2 id="help-title">Всё просто.</h2><button class="icon-button" type="button" data-close aria-label="Закрыть"><svg><use href="#icon-close"/></svg></button></div><ol class="help-steps"><li><strong>Найдите нужное.</strong><p>Выберите категорию, укажите цену или воспользуйтесь поиском.</p></li><li><strong>Свяжитесь с автором.</strong><p>Контакты указаны в каждом объявлении. Договоритесь обо всём напрямую.</p></li><li><strong>Разместите своё.</strong><p>Регистрация не нужна. Сохраните выданный ключ, чтобы управлять объявлением.</p></li></ol><button class="button button-dark full-width" type="button" data-close>Понятно</button>
+  </dialog>
+
+  <template id="card-template"><article class="card"><button class="card-open" type="button"><div class="card-visual"><span class="category-label"></span><svg class="category-illustration" aria-hidden="true"><use/></svg><span class="owned-badge" hidden><svg><use href="#icon-key"/></svg>Ваше</span><span class="card-visual-arrow" aria-hidden="true">↗</span></div><div class="card-body"><div class="card-meta"><span class="card-category"></span><time></time></div><h3></h3><p class="card-description"></p><div class="card-bottom"><strong class="card-price"></strong><span class="card-author"></span></div></div></button></article></template>
+  <noscript><p class="noscript-message">Для работы доски объявлений включите JavaScript в браузере.</p></noscript>
+</body>
+</html>
