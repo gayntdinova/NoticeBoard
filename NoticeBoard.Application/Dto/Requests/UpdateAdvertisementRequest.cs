@@ -15,11 +15,11 @@ public record UpdateAdvertisementRequest
 
     [Required]
     [Range(0d, double.MaxValue)]
-    public double? Price { get; init; }
+    public double Price { get; init; }
 
     [Required]
     [EnumDataType(typeof(AdvertisementCategory))]
-    public AdvertisementCategory? Category { get; init; }
+    public AdvertisementCategory Category { get; init; }
 
     [Required]
     [StringLength(100)]

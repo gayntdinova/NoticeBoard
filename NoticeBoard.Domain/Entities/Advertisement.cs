@@ -15,6 +15,7 @@ public class Advertisement
     public AdvertisementCategory Category { get; private set; }
     public string AuthorName { get; private set; }
     public string ContactInfo { get; private set; }
+    public string EditKeyHash { get; private init; }
     public DateTimeOffset CreatedAt { get; private init; }
     public DateTimeOffset? UpdatedAt { get; private set; }
 
@@ -24,7 +25,8 @@ public class Advertisement
         double price,
         AdvertisementCategory category,
         string authorName,
-        string contactInfo)
+        string contactInfo,
+        string editKeyHash)
     {
         Id = Guid.NewGuid();
         Title = title;
@@ -33,6 +35,7 @@ public class Advertisement
         Category = category;
         AuthorName = authorName;
         ContactInfo = contactInfo;
+        EditKeyHash = editKeyHash;
         CreatedAt = DateTimeOffset.UtcNow;
     }
 
@@ -42,7 +45,8 @@ public class Advertisement
         double price,
         AdvertisementCategory category,
         string authorName,
-        string contactInfo)
+        string contactInfo,
+        string editKeyHash)
     {
         if (string.IsNullOrWhiteSpace(title))
             return Result.Fail<Advertisement>(AppError.UnprocessableContent("Укажите заголовок объявления."));
@@ -52,6 +56,8 @@ public class Advertisement
             return Result.Fail<Advertisement>(AppError.UnprocessableContent("Укажите имя автора."));
         if (string.IsNullOrWhiteSpace(contactInfo))
             return Result.Fail<Advertisement>(AppError.UnprocessableContent("Укажите контактные данные."));
+        if (string.IsNullOrWhiteSpace(editKeyHash))
+            return Result.Fail<Advertisement>(AppError.UnprocessableContent("Укажите хеш ключа редактирования."));
 
         title = title.Trim();
         description = description.Trim();
@@ -71,7 +77,7 @@ public class Advertisement
         if (!Enum.IsDefined(category))
             return Result.Fail<Advertisement>(AppError.UnprocessableContent("Указана недопустимая категория."));
 
-        return Result.Ok(new Advertisement(title, description, price, category, authorName, contactInfo));
+        return Result.Ok(new Advertisement(title, description, price, category, authorName, contactInfo, editKeyHash));
     }
 
     public Result Update(

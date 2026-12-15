@@ -1,33 +1,100 @@
+using System.Security.Cryptography;
+using System.Text;
 using FluentResults;
 using NoticeBoard.Application.Dto.Requests;
 using NoticeBoard.Application.Dto.Responses;
+using NoticeBoard.Application.Repositories;
+using NoticeBoard.Domain.Entities;
+using NoticeBoard.SharedCore.Errors;
 
 namespace NoticeBoard.Application.Services;
 
-public class AdvertisementService : IAdvertisementService
+public class AdvertisementService(IAdvertisementRepository advertisementRepository) : IAdvertisementService
 {
-    public Task<Result<AdvertisementsResponse>> GetAllAsync(GetAdvertisementsRequest request)
+    public async Task<Result<AdvertisementsResponse>> GetAllAsync(GetAdvertisementsRequest request)
     {
-        throw new NotImplementedException("Получение списка объявлений пока не реализовано.");
+        if (request.MinPrice.HasValue && request.MaxPrice.HasValue && request.MinPrice.Value > request.MaxPrice.Value)
+            return Result.Fail<AdvertisementsResponse>(AppError.UnprocessableContent("Минимальная цена не должна превышать максимальную."));
+
+        var (items, totalCount) = await advertisementRepository.GetAllAsync(request);
+        return Result.Ok(new AdvertisementsResponse(
+            items.Select(ToResponse).ToArray(), totalCount, request.Page, request.PageSize));
     }
 
-    public Task<Result<AdvertisementResponse>> GetByIdAsync(Guid id)
+    public async Task<Result<AdvertisementResponse>> GetByIdAsync(Guid id)
     {
-        throw new NotImplementedException("Получение объявления пока не реализовано.");
+        var advertisement = await advertisementRepository.GetByIdAsync(id);
+        if (advertisement is null)
+            return Result.Fail<AdvertisementResponse>(AppError.NotFound("Объявление не найдено."));
+
+        return Result.Ok(ToResponse(advertisement));
     }
 
-    public Task<Result<CreateAdvertisementResponse>> CreateAsync(CreateAdvertisementRequest request)
+    public async Task<Result<CreateAdvertisementResponse>> CreateAsync(CreateAdvertisementRequest request)
     {
-        throw new NotImplementedException("Создание объявления пока не реализовано.");
+        var editKey = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+        var result = Advertisement.Create(
+            request.Title, request.Description, request.Price, request.Category,
+            request.AuthorName, request.ContactInfo, HashEditKey(editKey));
+        if (result.IsFailed)
+            return Result.Fail<CreateAdvertisementResponse>(result.Errors);
+
+        await advertisementRepository.AddAsync(result.Value);
+
+        return Result.Ok(new CreateAdvertisementResponse(ToResponse(result.Value), editKey));
     }
 
-    public Task<Result> UpdateAsync(Guid id, string editKey, UpdateAdvertisementRequest request)
+    public async Task<Result> UpdateAsync(Guid id, string editKey, UpdateAdvertisementRequest request)
     {
-        throw new NotImplementedException("Изменение объявления пока не реализовано.");
+        var advertisement = await advertisementRepository.GetByIdAsync(id);
+        if (advertisement is null)
+            return Result.Fail(AppError.NotFound("Объявление не найдено."));
+
+        if (string.IsNullOrWhiteSpace(editKey) || editKey.Length != 64)
+            return Result.Fail(AppError.Forbidden("Неверный ключ редактирования."));
+        if (!CryptographicOperations.FixedTimeEquals(
+                Encoding.UTF8.GetBytes(HashEditKey(editKey)),
+                Encoding.UTF8.GetBytes(advertisement.EditKeyHash)))
+            return Result.Fail(AppError.Forbidden("Неверный ключ редактирования."));
+
+        var updateResult = advertisement.Update(
+            request.Title, request.Description, request.Price, request.Category,
+            request.AuthorName, request.ContactInfo);
+        if (updateResult.IsFailed)
+            return updateResult;
+
+        await advertisementRepository.UpdateAsync(advertisement);
+        return Result.Ok();
     }
 
-    public Task<Result> DeleteAsync(Guid id, string editKey)
+    public async Task<Result> DeleteAsync(Guid id, string editKey)
     {
-        throw new NotImplementedException("Удаление объявления пока не реализовано.");
+        var advertisement = await advertisementRepository.GetByIdAsync(id);
+        if (advertisement is null)
+            return Result.Fail(AppError.NotFound("Объявление не найдено."));
+
+        if (string.IsNullOrWhiteSpace(editKey) || editKey.Length != 64)
+            return Result.Fail(AppError.Forbidden("Неверный ключ редактирования."));
+        if (!CryptographicOperations.FixedTimeEquals(
+                Encoding.UTF8.GetBytes(HashEditKey(editKey)),
+                Encoding.UTF8.GetBytes(advertisement.EditKeyHash)))
+            return Result.Fail(AppError.Forbidden("Неверный ключ редактирования."));
+
+        await advertisementRepository.DeleteAsync(advertisement);
+        return Result.Ok();
     }
+
+    private static string HashEditKey(string editKey) =>
+        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(editKey)));
+
+    private static AdvertisementResponse ToResponse(Advertisement advertisement) => new(
+        advertisement.Id,
+        advertisement.Title,
+        advertisement.Description,
+        advertisement.Price,
+        advertisement.Category,
+        advertisement.AuthorName,
+        advertisement.ContactInfo,
+        advertisement.CreatedAt,
+        advertisement.UpdatedAt);
 }
