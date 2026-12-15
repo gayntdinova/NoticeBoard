@@ -1,3 +1,4 @@
+using Microsoft.Extensions.FileProviders;
 using NoticeBoard.Application;
 using NoticeBoard.Api.ExceptionHandlers;
 using NoticeBoard.Infrastructure;
@@ -29,8 +30,15 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.UseDefaultFiles();
-app.UseStaticFiles();
+if (app.Environment.IsDevelopment())
+{
+    var frontendPath = Path.GetFullPath(Path.Combine(app.Environment.ContentRootPath, "..", "NoticeBoard.Frontend"));
+    var frontendFiles = new PhysicalFileProvider(frontendPath);
+    app.Lifetime.ApplicationStopped.Register(frontendFiles.Dispose);
+
+    app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = frontendFiles });
+    app.UseStaticFiles(new StaticFileOptions { FileProvider = frontendFiles });
+}
 
 app.UseAuthorization();
 

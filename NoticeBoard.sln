@@ -10,6 +10,15 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NoticeBoard.Infrastructure"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NoticeBoard.SharedCore", "NoticeBoard.SharedCore\NoticeBoard.SharedCore.csproj", "{ADD1B507-B52B-4C50-A977-66EBA84391E9}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "NoticeBoard.Frontend", "NoticeBoard.Frontend", "{7BB6E6BC-8DAA-4C5B-B311-1F286F21B612}"
+	ProjectSection(SolutionItems) = preProject
+		NoticeBoard.Frontend\app.js = NoticeBoard.Frontend\app.js
+		NoticeBoard.Frontend\config.js = NoticeBoard.Frontend\config.js
+		NoticeBoard.Frontend\favicon.svg = NoticeBoard.Frontend\favicon.svg
+		NoticeBoard.Frontend\index.html = NoticeBoard.Frontend\index.html
+		NoticeBoard.Frontend\styles.css = NoticeBoard.Frontend\styles.css
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
