@@ -17,4 +17,8 @@
       <ProjectReference Include="..\NoticeBoard.SharedCore\NoticeBoard.SharedCore.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Controllers\" />
+    </ItemGroup>
+
 </Project>

@@ -4,13 +4,13 @@ using NoticeBoard.SharedCore.Errors;
 
 namespace NoticeBoard.Domain.Entities;
 
-public sealed class Advertisement
+public class Advertisement
 {
     public Guid Id { get; private init; }
     public string Title { get; private set; }
     public string Description { get; private set; }
 
-    public decimal Price { get; private set; }
+    public double Price { get; private set; }
 
     public AdvertisementCategory Category { get; private set; }
     public string AuthorName { get; private set; }
@@ -21,7 +21,7 @@ public sealed class Advertisement
     private Advertisement(
         string title,
         string description,
-        decimal price,
+        double price,
         AdvertisementCategory category,
         string authorName,
         string contactInfo)
@@ -39,7 +39,7 @@ public sealed class Advertisement
     public static Result<Advertisement> Create(
         string title,
         string description,
-        decimal price,
+        double price,
         AdvertisementCategory category,
         string authorName,
         string contactInfo)
@@ -66,8 +66,8 @@ public sealed class Advertisement
             return Result.Fail<Advertisement>(AppError.UnprocessableContent("Имя автора не должно превышать 100 символов."));
         if (contactInfo.Length > 300)
             return Result.Fail<Advertisement>(AppError.UnprocessableContent("Контактные данные не должны превышать 300 символов."));
-        if (price < 0)
-            return Result.Fail<Advertisement>(AppError.UnprocessableContent("Цена не может быть отрицательной."));
+        if (!double.IsFinite(price) || price < 0)
+            return Result.Fail<Advertisement>(AppError.UnprocessableContent("Цена должна быть конечным неотрицательным числом."));
         if (!Enum.IsDefined(category))
             return Result.Fail<Advertisement>(AppError.UnprocessableContent("Указана недопустимая категория."));
 
@@ -77,7 +77,7 @@ public sealed class Advertisement
     public Result Update(
         string title,
         string description,
-        decimal price,
+        double price,
         AdvertisementCategory category,
         string authorName,
         string contactInfo)
@@ -104,8 +104,8 @@ public sealed class Advertisement
             return Result.Fail(AppError.UnprocessableContent("Имя автора не должно превышать 100 символов."));
         if (contactInfo.Length > 300)
             return Result.Fail(AppError.UnprocessableContent("Контактные данные не должны превышать 300 символов."));
-        if (price < 0)
-            return Result.Fail(AppError.UnprocessableContent("Цена не может быть отрицательной."));
+        if (!double.IsFinite(price) || price < 0)
+            return Result.Fail(AppError.UnprocessableContent("Цена должна быть конечным неотрицательным числом."));
         if (!Enum.IsDefined(category))
             return Result.Fail(AppError.UnprocessableContent("Указана недопустимая категория."));
 
