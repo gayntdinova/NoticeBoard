@@ -38,6 +38,50 @@ ScaffoldingReadMe.txt
 
 # dotenv environment variables file
 .env
+.env.*
+!.env.example
+!.env.*.example
+
+# IDE settings and user-specific files
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+*.DotSettings.user
+
+# Local configuration and Yandex Cloud credentials
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.Local.json
+.secrets/
+secrets/
+authorized_key.json
+sa-key.json
+service-account-key.json
+*.pem
+*.pfx
+*.p12
+
+# Frontend dependencies and generated output
+node_modules/
+dist/
+coverage/
+
+# Local tooling and deployment state
+.yc/
+.ydb/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
 
 # Others
 ~$*
