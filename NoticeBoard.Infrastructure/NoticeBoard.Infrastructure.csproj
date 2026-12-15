@@ -12,4 +12,13 @@
       <ProjectReference Include="..\NoticeBoard.SharedCore\NoticeBoard.SharedCore.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <PackageReference Include="EntityFrameworkCore.Ydb" Version="0.5.0" />
+      <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.0">
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        <PrivateAssets>all</PrivateAssets>
+      </PackageReference>
+      <PackageReference Include="Ydb.Sdk.Yc.Auth" Version="0.3.0" />
+    </ItemGroup>
+
 </Project>

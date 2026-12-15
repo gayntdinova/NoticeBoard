@@ -20,15 +20,18 @@ public class Advertisement
     public DateTimeOffset? UpdatedAt { get; private set; }
 
     private Advertisement(
+        Guid id,
         string title,
         string description,
         double price,
         AdvertisementCategory category,
         string authorName,
         string contactInfo,
-        string editKeyHash)
+        string editKeyHash,
+        DateTimeOffset createdAt,
+        DateTimeOffset? updatedAt)
     {
-        Id = Guid.NewGuid();
+        Id = id;
         Title = title;
         Description = description;
         Price = price;
@@ -36,7 +39,8 @@ public class Advertisement
         AuthorName = authorName;
         ContactInfo = contactInfo;
         EditKeyHash = editKeyHash;
-        CreatedAt = DateTimeOffset.UtcNow;
+        CreatedAt = createdAt;
+        UpdatedAt = updatedAt;
     }
 
     public static Result<Advertisement> Create(
@@ -77,7 +81,9 @@ public class Advertisement
         if (!Enum.IsDefined(category))
             return Result.Fail<Advertisement>(AppError.UnprocessableContent("Указана недопустимая категория."));
 
-        return Result.Ok(new Advertisement(title, description, price, category, authorName, contactInfo, editKeyHash));
+        return Result.Ok(new Advertisement(
+            Guid.NewGuid(), title, description, price, category, authorName, contactInfo,
+            editKeyHash, DateTimeOffset.UtcNow, null));
     }
 
     public Result Update(
