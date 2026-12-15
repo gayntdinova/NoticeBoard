@@ -8,6 +8,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NoticeBoard.Domain", "Notic
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NoticeBoard.Infrastructure", "NoticeBoard.Infrastructure\NoticeBoard.Infrastructure.csproj", "{5EEE5270-AFE0-4CC5-A7B5-E508B93514DE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NoticeBoard.SharedCore", "NoticeBoard.SharedCore\NoticeBoard.SharedCore.csproj", "{ADD1B507-B52B-4C50-A977-66EBA84391E9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -30,5 +32,9 @@ Global
 		{5EEE5270-AFE0-4CC5-A7B5-E508B93514DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5EEE5270-AFE0-4CC5-A7B5-E508B93514DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5EEE5270-AFE0-4CC5-A7B5-E508B93514DE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ADD1B507-B52B-4C50-A977-66EBA84391E9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ADD1B507-B52B-4C50-A977-66EBA84391E9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ADD1B507-B52B-4C50-A977-66EBA84391E9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ADD1B507-B52B-4C50-A977-66EBA84391E9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

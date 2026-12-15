@@ -14,6 +14,7 @@
       <ProjectReference Include="..\NoticeBoard.Application\NoticeBoard.Application.csproj" />
       <ProjectReference Include="..\NoticeBoard.Domain\NoticeBoard.Domain.csproj" />
       <ProjectReference Include="..\NoticeBoard.Infrastructure\NoticeBoard.Infrastructure.csproj" />
+      <ProjectReference Include="..\NoticeBoard.SharedCore\NoticeBoard.SharedCore.csproj" />
     </ItemGroup>
 
 </Project>
