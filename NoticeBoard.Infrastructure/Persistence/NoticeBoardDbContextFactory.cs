@@ -1,4 +1,3 @@
-using EntityFrameworkCore.Ydb.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
@@ -11,10 +10,9 @@ public class NoticeBoardDbContextFactory : IDesignTimeDbContextFactory<NoticeBoa
         var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__Ydb")
             ?? "Host=localhost;Port=2136;Database=/local";
 
-        var options = new DbContextOptionsBuilder<NoticeBoardDbContext>()
-            .UseYdb(connectionString, ydb => ydb.DisableRetryOnFailure())
-            .Options;
+        var options = new DbContextOptionsBuilder<NoticeBoardDbContext>();
+        YdbOptionsConfiguration.Configure(options, connectionString, disableRetries: true);
 
-        return new NoticeBoardDbContext(options);
+        return new NoticeBoardDbContext(options.Options);
     }
 }
