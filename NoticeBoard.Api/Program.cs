@@ -5,6 +5,10 @@ using NoticeBoard.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var port = builder.Configuration["PORT"];
+if (!string.IsNullOrWhiteSpace(port))
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -28,10 +32,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
-
 if (app.Environment.IsDevelopment())
 {
+    app.UseHttpsRedirection();
+
     var frontendPath = Path.GetFullPath(Path.Combine(app.Environment.ContentRootPath, "..", "NoticeBoard.Frontend"));
     var frontendFiles = new PhysicalFileProvider(frontendPath);
     app.Lifetime.ApplicationStopped.Register(frontendFiles.Dispose);
