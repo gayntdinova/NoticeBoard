@@ -19,6 +19,8 @@
 
 NoticeBoard.Frontend
 README.md
+scripts
+deploy*.json
 **/*.http
 **/*.user
 **/*.suo

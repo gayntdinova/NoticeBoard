@@ -70,6 +70,7 @@ dist/
 coverage/
 
 # Local tooling and deployment state
+deploy.check.json
 .yc/
 .ydb/
 .terraform/
