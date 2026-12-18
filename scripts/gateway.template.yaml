@@ -1,0 +1,53 @@
+openapi: 3.0.0
+info:
+  title: NoticeBoard
+  version: 1.0.0
+x-yc-apigateway:
+  variables:
+    backend:
+      default: __FIRST_CONTAINER__
+      enum:
+        - __FIRST_CONTAINER__
+        - __SECOND_CONTAINER__
+paths:
+  /:
+    get:
+      responses:
+        "200":
+          description: Main page
+      x-yc-apigateway-integration:
+        type: object_storage
+        bucket: __BUCKET__
+        object: index.html
+        service_account_id: __GATEWAY_ACCOUNT__
+  /{file+}:
+    get:
+      parameters:
+        - name: file
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Frontend file
+      x-yc-apigateway-integration:
+        type: object_storage
+        bucket: __BUCKET__
+        object: "{file}"
+        service_account_id: __GATEWAY_ACCOUNT__
+  /api/{path+}:
+    x-yc-apigateway-any-method:
+      parameters:
+        - name: path
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        default:
+          description: API response
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: "${var.backend}"
+        service_account_id: __GATEWAY_ACCOUNT__

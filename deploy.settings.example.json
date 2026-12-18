@@ -1,0 +1,20 @@
+{
+  "applicationName": "noticeboard",
+  "folderId": "",
+  "registryId": "",
+  "apiServiceAccountId": "",
+  "gatewayServiceAccountId": "",
+  "containerIds": [],
+  "databaseId": "",
+  "ydbHost": "",
+  "ydbPort": 2135,
+  "databasePath": "",
+  "bucketName": "",
+  "gatewayId": "",
+  "gatewayDomain": "",
+  "memory": "512MB",
+  "cores": 1,
+  "coreFraction": 100,
+  "executionTimeout": "60s",
+  "concurrency": 1
+}
