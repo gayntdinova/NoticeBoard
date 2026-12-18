@@ -1,5 +1,9 @@
 # NoticeBoard
 
+## Приложение
+
+[Открыть NoticeBoard](https://d5di2etve8h66vs4oaei.sive1a5y.apigw.yandexcloud.net/)
+
 ## Подготовка
 
 Нужны Yandex CLI, Docker Desktop с Linux containers и .NET SDK 8.
